@@ -7,7 +7,17 @@ export default function App() {
       Weather App
       <footer>
         This app was created by Deepti Ayyar, is open sourced on{" "}
-        <a href="">GitHub</a> and hosted on <a href="">Netlify</a>.
+        <a
+          href="https://github.com/dpticodes/full-weather-app/tree/main/full-weather-app"
+          target="_blank"
+        >
+          GitHub
+        </a>{" "}
+        and hosted on{" "}
+        <a href="" target="_blank">
+          Netlify
+        </a>
+        .
       </footer>
     </div>
   );
