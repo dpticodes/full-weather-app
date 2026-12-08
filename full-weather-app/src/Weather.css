@@ -1,6 +1,51 @@
 .Weather {
   background: #22242a;
   color: white;
-  border: 1px solid white;
+  border: 1px solid #a7a9b2;
   border-radius: 10px;
+  padding: 16px;
+}
+.Weather .form-control:focus {
+  outline: 2px solid #0957d0 !important;
+  outline-offset: 2px;
+  border-color: #0957d0 !important;
+  box-shadow: 0 0 0 0.2rem rgba(8, 95, 215, 0.25) !important;
+}
+.Weather h1 {
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 50px;
+  margin: 20px 0 0 0;
+}
+.Weather ul {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.Weather li {
+  color: #a7a9b2;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 100;
+  list-style: none;
+}
+.Weather .temperature {
+  font-size: 55px;
+  font-family:
+    Google Sans,
+    Arial,
+    sans-serif;
+  font-weight: 400;
+  line-height: 64px;
+}
+.Weather img {
+  height: 64px;
+  vertical-align: top;
+  padding-right: 5px;
+}
+.Weather .unit {
+  font-size: 16px;
+  position: relative;
+  top: -30px;
+  margin-left: 5px;
 }
