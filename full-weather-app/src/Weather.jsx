@@ -2,17 +2,25 @@ import { useState } from "react";
 import axios from "axios";
 import "./Weather.css";
 
-export default function Weather() {
-  const [ready, setReady] = useState(false);
-  const [temperature, setTemperature] = useState(null);
+export default function Weather(props) {
+  const [weatherData, setWeatherData] = useState({ ready: false });
 
   function handleResponse(response) {
-    setTemperature(Math.round(response.data.temperature.current));
-    console.log(response.data);
-    setReady(true);
+    console.log(response);
+    setWeatherData({
+      ready: true,
+      temperature: Math.round(response.data.temperature.current),
+      city: response.data.city,
+      description: response.data.condition.description,
+      precipitation: 12,
+      humidity: response.data.temperature.humidity,
+      wind: response.data.wind.speed,
+      iconUrl:
+        "http://shecodesio-assets.s3.amazonaws.com/api/weather/icons/broken-clouds-day.png",
+    });
   }
 
-  if (ready) {
+  if (weatherData.ready) {
     return (
       <div className="Weather">
         <form>
@@ -34,28 +42,27 @@ export default function Weather() {
             </div>
           </div>
         </form>
-        <h1>Berlin</h1>
+        <h1>{weatherData.city}</h1>
         <ul>
           <li>Tuesday 12:00</li>
-          <li>Mostly sunny</li>
+          <li className="text-capitalize">{weatherData.description}</li>
         </ul>
         <div className="row mt-3">
           <div className="col-6">
             <div className="clearfix">
               <img
-                src="https://www.gstatic.com/weather/conditions/v4/svg/mostly_sunny_light.svg"
-                alt="Mostly sunny"
+                src={weatherData.iconUrl}
+                alt={weatherData.description}
                 className="float-left"
               />
-              <span className="temperature">{temperature}</span>
+              <span className="temperature">{weatherData.temperature}</span>
               <span className="unit">°C | °F</span>
             </div>
           </div>
           <div className="col-6">
             <ul>
-              <li>Precipitation: 2%</li>
-              <li>Humidity: 91%</li>
-              <li>Wind: 16 km/h</li>
+              <li>Humidity: {weatherData.humidity} %</li>
+              <li>Wind: {weatherData.wind} km/h</li>
             </ul>
           </div>
         </div>
@@ -63,8 +70,7 @@ export default function Weather() {
     );
   } else {
     const apiKey = "3c4ba37b00dacafa6bo5t89fa3684eff";
-    const city = "Berlin";
-    const apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${apiKey}`;
+    const apiUrl = `https://api.shecodes.io/weather/v1/current?query=${props.defaultCity}&key=${apiKey}`;
     axios.get(apiUrl).then(handleResponse);
 
     return "Loading...";
