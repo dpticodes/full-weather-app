@@ -8,7 +8,8 @@ export default function App() {
       <div className="container">
         <Weather defaultCity="Berlin" />
         <footer>
-          This app was created by Deepti Ayyar, is open sourced on{" "}
+          This app was created by{" "}
+          <a href="https://dpticodes.de/">Deepti Ayyar</a>, is open sourced on{" "}
           <a
             href="https://github.com/dpticodes/full-weather-app/tree/main/full-weather-app"
             target="_blank"
