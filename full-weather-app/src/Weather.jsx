@@ -18,8 +18,7 @@ export default function Weather(props) {
       precipitation: 12,
       humidity: response.data.temperature.humidity,
       wind: response.data.wind.speed,
-      iconUrl:
-        "http://shecodesio-assets.s3.amazonaws.com/api/weather/icons/broken-clouds-day.png",
+      iconUrl: `http://shecodesio-assets.s3.amazonaws.com/api/weather/icons/${response.data.condition.icon}.png`,
     });
   }
 
