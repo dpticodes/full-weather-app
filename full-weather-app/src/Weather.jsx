@@ -8,7 +8,6 @@ export default function Weather(props) {
   const [city, setCity] = useState(props.defaultCity);
 
   function handleResponse(response) {
-    console.log(response);
     setWeatherData({
       ready: true,
       city: response.data.city,
@@ -18,7 +17,7 @@ export default function Weather(props) {
       precipitation: 12,
       humidity: response.data.temperature.humidity,
       wind: response.data.wind.speed,
-      iconUrl: `http://shecodesio-assets.s3.amazonaws.com/api/weather/icons/${response.data.condition.icon}.png`,
+      icon: response.data.condition.icon,
     });
   }
 
