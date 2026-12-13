@@ -1,4 +1,4 @@
 [build]
-  base = "full-weather-app/full-weather-app"
+  base = "full-weather-app"
   command = "npm run build"
   publish = "dist"
