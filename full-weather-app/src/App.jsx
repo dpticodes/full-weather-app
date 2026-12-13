@@ -31,7 +31,6 @@ export default function App() {
           >
             Netlify
           </a>
-          .
         </footer>
       </div>
     </div>
