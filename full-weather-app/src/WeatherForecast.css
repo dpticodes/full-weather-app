@@ -1,0 +1,10 @@
+.WeatherForecast {
+  text-align: center;
+}
+.WeatherForecast-day {
+  color: #ffca2c;
+}
+.WeatherForecast-temperature-min {
+  color: #cfd2ee;
+  margin-left: 5px;
+}
