@@ -28,7 +28,7 @@ export default function WeatherIcon(props) {
     <AnimatedWeatherIcon
       icon={codeMapping[props.code]}
       color="white"
-      size={50}
+      size={props.size}
       animate={true}
     />
   );
