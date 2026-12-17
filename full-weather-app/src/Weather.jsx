@@ -15,6 +15,7 @@ export default function Weather(props) {
       coordinates: response.data.coordinates,
       city: response.data.city,
       temperature: Math.round(response.data.temperature.current),
+      feels_like: Math.round(response.data.temperature.feels_like),
       date: new Date(response.data.time * 1000),
       description: response.data.condition.description,
       precipitation: 12,

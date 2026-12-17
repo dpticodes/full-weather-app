@@ -1,29 +1,46 @@
-import WeatherIcon from "./WeatherIcon";
+import { useState } from "react";
+import WeatherForecastDay from "./WeatherForecastDay";
 import "./WeatherForecast.css";
 import axios from "axios";
 
 export default function WeatherForecast(props) {
+  let [loaded, setLoaded] = useState(false);
+  let [forecast, setForecast] = useState(null);
+
+  //function created to handle all the responses//
   function handleResponse(response) {
-    console.log(response.data);
+    setForecast(response.data.daily);
+    setLoaded(true);
   }
-  console.log(props);
-  const apiKey = "3c4ba37b00dacafa6bo5t89fa3684eff";
-  const latitude = props.coordinates.latitude;
-  const longitude = props.coordinates.longitude;
-  const apiUrl = `https://api.shecodes.io/weather/v1/forecast?lat=${latitude}&lon=${longitude}&key=${apiKey}&units=metric`;
-  axios.get(apiUrl).then(handleResponse);
-  return (
-    <div className="WeatherForecast">
-      <div className="row">
-        <div className="col">
-          <div className="WeatherForecast-day mb-2">Wed</div>
-          <WeatherIcon code="clear-sky-day" size={32} />
-          <div className="WeatherForecast-temperatures mt-2">
-            <span className="WeatherForecast-temperature-max">9°</span>
-            <span className="WeatherForecast-temperature-min">2°</span>
-          </div>
+
+  if (loaded) {
+    console.log(forecast);
+    return (
+      <div className="WeatherForecast">
+        <div className="row">
+          {forecast.map(function (dailyForecast, index) {
+            if (index < 5) {
+              return (
+                <div className="col" key={index}>
+                  <WeatherForecastDay data={dailyForecast} />
+                </div>
+              );
+            }
+          })}
         </div>
       </div>
-    </div>
-  );
+    );
+  } else {
+    const apiKey = "3c4ba37b00dacafa6bo5t89fa3684eff";
+    const latitude = props.coordinates.latitude;
+    const longitude = props.coordinates.longitude;
+    const apiUrl = `https://api.shecodes.io/weather/v1/forecast?lat=${latitude}&lon=${longitude}&key=${apiKey}&units=metric`;
+    axios.get(apiUrl).then(handleResponse);
+    return null;
+  }
 }
+//two ways of showing multiple days forecast
+// 1 to duplicate <div className="col">
+// <WeatherForecastDay data={forecast[0]} />
+// </div> multiple times
+// 2 to creaate a loop : we will do the second one
