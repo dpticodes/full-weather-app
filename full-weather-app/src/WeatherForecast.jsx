@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import WeatherForecastDay from "./WeatherForecastDay";
 import "./WeatherForecast.css";
 import axios from "axios";
@@ -6,6 +6,11 @@ import axios from "axios";
 export default function WeatherForecast(props) {
   let [loaded, setLoaded] = useState(false);
   let [forecast, setForecast] = useState(null);
+
+  //to update the forecast when the coordinates change use "useEffect"
+  useEffect(() => {
+    setLoaded(false);
+  }, [props.coordinates]);
 
   //function created to handle all the responses//
   function handleResponse(response) {
